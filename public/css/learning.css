@@ -1,0 +1,833 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: #e9f3ff;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Responsive container */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 98%;
+        margin: 10px auto;
+        padding: 15px;
+        border-radius: 10px;
+    }
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+.step {
+    background: #f3f7ff;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #1d72e6;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #155bb5;
+}
+
+.next {
+    display: inline-block;
+    text-align: center;
+    margin-top: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    background: white;
+    color: #667eea;
+    padding: 12px 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+}
+
+.next:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-family: monospace;
+}
+
+/* ===== MENU DASHBOARD GURU ===== */
+
+.menu-wrapper {
+    margin-bottom: 10px; /* PEMISAH MENU & LAPORAN */
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* Responsive menu grid */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+.menu-card {
+    text-decoration: none;
+    color: inherit;
+
+    /* tombol */
+    background: #f3f7ff;
+    border-radius: 15px;
+    padding: 15px;
+
+    min-height: 110px;            /* semua tombol sama */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Responsive menu card */
+@media (max-width: 768px) {
+    .menu-card {
+        padding: 12px;
+        min-height: 90px;
+        border-radius: 12px;
+    }
+
+    .menu-card h3 {
+        font-size: 1.3em;
+    }
+
+    .menu-card p {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-card {
+        padding: 10px;
+        min-height: 80px;
+        border-radius: 10px;
+    }
+
+    .menu-card h3 {
+        font-size: 1.2em;
+    }
+
+    .menu-card p {
+        font-size: 0.85em;
+    }
+}
+
+/* ================= TABEL ================= */
+.materi-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.materi-table th,
+.materi-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+.materi-table th {
+    background: #1d72e6;
+    color: white;
+}
+
+.materi-table tr:hover {
+    background: #f3f7ff;
+}
+
+/* ================= BUTTON ================= */
+.btn-primary {
+    background: #1d72e6;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-small {
+    background: #4f46e5;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ================= MODAL ================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 400px;
+    padding: 25px;
+    border-radius: 20px;
+    animation: scaleUp 0.25s ease;
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Responsive modal */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 90%;
+        max-width: 400px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.5em;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        width: 95%;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.3em;
+    }
+
+    .modal-content label {
+        font-size: 13px;
+    }
+
+    .modal-content input,
+    .modal-content select {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-actions button {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.locked {
+    opacity: 0.5;
+    pointer-events: none;
+    position: relative;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+}
+
+/* ================= TRAINING MANAGEMENT STYLES ================= */
+
+/* Modern Dashboard Styles */
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-bar h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 12px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+/* Add Button */
+.add-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1em;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Menu Section */
+.menu-section {
+    margin-top: 30px;
+}
+
+.menu-section h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+/* Latihan Card */
+.latihan-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.latihan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.latihan-icon {
+    font-size: 2em;
+    color: #667eea;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.latihan-card h3 {
+    color: #333;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 1.3em;
+}
+
+.latihan-card p {
+    color: #666;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Latihan Actions */
+.latihan-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-view {
+    background: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-view:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.empty-state p {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+/* Back Button */
+    .back-icon {
+                font-size: 18px;
+            }
+
+            .back-text {
+                font-size: 14px;
+            }
+        
+
+        /* Modern Back Button Styles */
+        .modern-back-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .modern-back-button:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #5a3d9a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .modern-back-button .back-icon {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .modern-back-button:hover .back-icon {
+            transform: translateX(-3px);
+        }
+
+        .modern-back-button .back-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+/* Logout Wrapper */
+.logout-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+}
+
+.logout-btn:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.3s ease;
+}
+
+.modal-header h3 {
+    margin: 0 0 20px 0;
+    color: #333;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.modal-body p {
+    margin: 10px 0;
+    color: #666;
+    text-align: center;
+}
+
+.warning-text {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+}
+
+.btn-confirm {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.btn-confirm:hover {
+    background: #c82333;
+}
+
+/* Animations */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Tablet */
+@media (max-width: 768px) {
+    .header-bar {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .header-bar h1 {
+        font-size: 1.5em;
+    }
+
+    .add-btn {
+        padding: 10px 20px;
+        margin-bottom: 20px;
+    }
+
+    .latihan-card {
+        padding: 15px;
+    }
+
+    .latihan-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-view, .btn-danger {
+        text-align: center;
+    }
+
+    .modal-content {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .modal-footer {
+        flex-direction: column;
+    }
+
+    .btn-cancel, .btn-confirm {
+        width: 100%;
+    }
+
+    .back-btn {
+        bottom: 15px;
+        left: 15px;
+        padding: 10px 14px;
+        font-size: 1.3em;
+    }
+
+    .logout-wrapper {
+        top: 15px;
+        right: 15px;
+    }
+
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+        margin: 10px auto;
+    }
+
+    .header-bar {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .header-bar h1 {
+        font-size: 1.3em;
+    }
+
+    .add-btn {
+        padding: 8px 16px;
+        font-size: 0.9em;
+        margin-bottom: 15px;
+    }
+
+    .menu-section h3 {
+        font-size: 1.2em;
+        margin-bottom: 15px;
+    }
+
+    .latihan-card {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .latihan-icon {
+        font-size: 1.5em;
+    }
+
+    .latihan-card h3 {
+        font-size: 1.1em;
+    }
+
+    .latihan-card p {
+        font-size: 0.9em;
+    }
+
+    .btn-view, .btn-danger {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+
+    .empty-state {
+        padding: 20px 10px;
+    }
+
+    .empty-state p {
+        font-size: 1em;
+    }
+
+    .modal-content {
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .modal-header h3 {
+        font-size: 1.2em;
+    }
+
+    .modal-body p {
+        font-size: 0.9em;
+    }
+
+    .btn-cancel, .btn-confirm {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+
+    .back-btn {
+        bottom: 10px;
+        left: 10px;
+        padding: 8px 12px;
+        font-size: 1.1em;
+    }
+
+    .logout-wrapper {
+        top: 10px;
+        right: 10px;
+    }
+
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+}

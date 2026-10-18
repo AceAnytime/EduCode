@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 02 – Struktur Program | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html" class="current"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 02</div>
+      <h1>Struktur Program C++</h1>
+      <p>Kenali bagian-bagian dasar yang ada di setiap program C++ sebelum kamu mulai menulis kode sendiri.</p>
+    </div>
+
+    <div class="card">
+      <h3>Program Pertama: Hello, World!</h3>
+      <p>Tradisi dalam belajar pemrograman adalah membuat program yang menampilkan teks "Hello, World!". Berikut caranya di C++:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="cmt">// Program pertama saya</span>
+<span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    std::cout <span class="kw">&lt;&lt;</span> <span class="str">"Hello, World!"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Penjelasan Baris per Baris</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Kode</th><th>Artinya</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>// komentar</code></td><td>Catatan untuk programmer, tidak dijalankan komputer</td></tr>
+          <tr><td><code>#include &lt;iostream&gt;</code></td><td>Mengimpor library untuk keperluan input dan output</td></tr>
+          <tr><td><code>int main() { }</code></td><td>Fungsi utama — titik awal program dijalankan</td></tr>
+          <tr><td><code>std::cout &lt;&lt;</code></td><td>Perintah untuk menampilkan teks ke layar</td></tr>
+          <tr><td><code>return 0;</code></td><td>Menandakan program selesai dengan sukses</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Menampilkan Beberapa Baris</h3>
+      <p>Gunakan <code>endl</code> atau <code>\n</code> untuk pindah baris:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Baris pertama"</span> <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Baris kedua"</span> <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Baris ketiga\n"</span>;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Aturan penting:</strong> Setiap pernyataan (statement) di C++ <em>wajib</em> diakhiri dengan titik koma <code>;</code>. Lupa titik koma adalah salah satu error paling umum untuk pemula!</p>
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">Tanda apa yang wajib ada di akhir setiap pernyataan (statement) C++?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">Titik (.)</button>
+        <button class="quiz-opt">Koma (,)</button>
+        <button class="quiz-opt">Titik koma (;)</button>
+        <button class="quiz-opt">Titik dua (:)</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-btns">
+      <a href="01-pengantar.html" class="btn-nav">← Modul 01</a>
+      <span class="nav-info">2 / 6</span>
+      <a href="03-variabel.html" class="btn-nav primary">Modul 03 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(2,
+    "Tepat! Setiap statement C++ diakhiri dengan titik koma (;).",
+    "Belum tepat. Jawabannya adalah titik koma (;) — jangan sampai lupa!"
+  );
+</script>
+</body>
+</html>

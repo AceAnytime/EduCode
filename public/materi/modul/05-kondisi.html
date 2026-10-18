@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 05 – Kondisi (if/else) | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html" class="current"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 05</div>
+      <h1>Kondisi (if / else)</h1>
+      <p>Buat programmu bisa mengambil keputusan berdasarkan kondisi tertentu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Percabangan if / else</h3>
+      <p>Program dapat membuat keputusan menggunakan <code>if</code> dan <code>else</code>. Seperti di kehidupan nyata: <em>"Jika nilai &ge; 75, kamu lulus. Jika tidak, kamu mengulang."</em></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> nilai = <span class="num">80</span>;
+
+    <span class="kw">if</span> (nilai >= <span class="num">75</span>) {
+        cout <span class="kw">&lt;&lt;</span> <span class="str">"Selamat! Kamu LULUS."</span> <span class="kw">&lt;&lt;</span> endl;
+    } <span class="kw">else</span> {
+        cout <span class="kw">&lt;&lt;</span> <span class="str">"Maaf, kamu TIDAK LULUS."</span> <span class="kw">&lt;&lt;</span> endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Kondisi Berantai: else if</h3>
+      <p>Gunakan <code>else if</code> untuk mengecek beberapa kondisi sekaligus:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">int</span> nilai = <span class="num">85</span>;
+
+<span class="kw">if</span> (nilai >= <span class="num">90</span>) {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Grade A"</span>;
+} <span class="kw">else if</span> (nilai >= <span class="num">80</span>) {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Grade B"</span>;
+} <span class="kw">else if</span> (nilai >= <span class="num">70</span>) {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Grade C"</span>;
+} <span class="kw">else</span> {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Grade D"</span>;
+}
+<span class="cmt">// Output: Grade B</span></pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Operator Perbandingan</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Operator</th><th>Artinya</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>==</code></td><td>Sama dengan</td><td><code>a == b</code></td></tr>
+          <tr><td><code>!=</code></td><td>Tidak sama dengan</td><td><code>a != b</code></td></tr>
+          <tr><td><code>&gt;</code></td><td>Lebih besar dari</td><td><code>a &gt; b</code></td></tr>
+          <tr><td><code>&lt;</code></td><td>Lebih kecil dari</td><td><code>a &lt; b</code></td></tr>
+          <tr><td><code>&gt;=</code></td><td>Lebih besar atau sama dengan</td><td><code>a &gt;= b</code></td></tr>
+          <tr><td><code>&lt;=</code></td><td>Lebih kecil atau sama dengan</td><td><code>a &lt;= b</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Operator Logika</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Operator</th><th>Artinya</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&amp;&amp;</code></td><td>DAN (kedua kondisi harus benar)</td><td><code>nilai &gt; 70 &amp;&amp; hadir == true</code></td></tr>
+          <tr><td><code>||</code></td><td>ATAU (salah satu kondisi benar)</td><td><code>nilai &gt; 90 || bonus == true</code></td></tr>
+          <tr><td><code>!</code></td><td>BUKAN (membalik kondisi)</td><td><code>!lulus</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Hati-hati:</strong> Jangan bingung antara <code>=</code> (mengisi nilai) dan <code>==</code> (membandingkan nilai). Salah satu error paling umum adalah menulis <code>if (a = 5)</code> padahal maksudnya <code>if (a == 5)</code>.</p>
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">Apa keluaran program jika <code>nilai = 60</code> dan kondisinya <code>if (nilai &gt;= 75)</code>?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">LULUS</button>
+        <button class="quiz-opt">TIDAK LULUS</button>
+        <button class="quiz-opt">Error</button>
+        <button class="quiz-opt">Tidak ada output</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-btns">
+      <a href="04-input-output.html" class="btn-nav">← Modul 04</a>
+      <span class="nav-info">5 / 6</span>
+      <a href="06-perulangan.html" class="btn-nav primary">Modul 06 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(1,
+    "Tepat! Karena 60 < 75, kondisi if tidak terpenuhi, maka blok else yang dijalankan.",
+    "Belum tepat. Karena 60 tidak memenuhi syarat >= 75, maka blok else dijalankan: TIDAK LULUS."
+  );
+</script>
+</body>
+</html>

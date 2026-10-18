@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 04 – Input &amp; Output | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html" class="current"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 04</div>
+      <h1>Input &amp; Output</h1>
+      <p>Pelajari cara menampilkan teks ke layar dan menerima masukan dari pengguna.</p>
+    </div>
+
+    <div class="card">
+      <h3>Ringkasan: cout dan cin</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Perintah</th><th>Fungsi</th><th>Arah Data</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>cout &lt;&lt;</code></td><td>Menampilkan output ke layar</td><td>Program → Layar</td></tr>
+          <tr><td><code>cin &gt;&gt;</code></td><td>Membaca input dari keyboard</td><td>Keyboard → Program</td></tr>
+          <tr><td><code>endl</code></td><td>Pindah ke baris baru</td><td>—</td></tr>
+          <tr><td><code>getline(cin, var)</code></td><td>Membaca satu baris teks penuh (termasuk spasi)</td><td>Keyboard → Program</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Contoh: Menampilkan Output</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Selamat datang!"</span> <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Ini baris kedua."</span> <span class="kw">&lt;&lt;</span> endl;
+
+    <span class="kw">int</span> angka = <span class="num">42</span>;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Angka favorit saya: "</span> <span class="kw">&lt;&lt;</span> angka <span class="kw">&lt;&lt;</span> endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Contoh: Menerima Input Pengguna</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">string</span> nama;
+    <span class="kw">int</span> umur;
+
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Masukkan nama kamu: "</span>;
+    getline(cin, nama);
+
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Masukkan umur kamu: "</span>;
+    cin <span class="kw">&gt;&gt;</span> umur;
+
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Halo, "</span> <span class="kw">&lt;&lt;</span> nama <span class="kw">&lt;&lt;</span> <span class="str">"!"</span> <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Umur kamu "</span> <span class="kw">&lt;&lt;</span> umur <span class="kw">&lt;&lt;</span> <span class="str">" tahun."</span> <span class="kw">&lt;&lt;</span> endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Menggabungkan Beberapa Output</h3>
+      <p>Kamu bisa menggabungkan banyak nilai dalam satu baris <code>cout</code> menggunakan operator <code>&lt;&lt;</code> berantai:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">int</span> a = <span class="num">5</span>, b = <span class="num">3</span>;
+cout <span class="kw">&lt;&lt;</span> a <span class="kw">&lt;&lt;</span> <span class="str">" + "</span> <span class="kw">&lt;&lt;</span> b <span class="kw">&lt;&lt;</span> <span class="str">" = "</span> <span class="kw">&lt;&lt;</span> (a + b) <span class="kw">&lt;&lt;</span> endl;
+<span class="cmt">// Output: 5 + 3 = 8</span></pre></div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Tips:</strong> Gunakan <code>using namespace std;</code> agar kamu bisa menulis <code>cout</code> dan <code>cin</code> langsung tanpa perlu awalan <code>std::</code> di setiap baris.</p>
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">Perintah apa yang digunakan untuk menerima input dari pengguna di C++?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">cout</button>
+        <button class="quiz-opt">print</button>
+        <button class="quiz-opt">cin</button>
+        <button class="quiz-opt">input()</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-btns">
+      <a href="03-variabel.html" class="btn-nav">← Modul 03</a>
+      <span class="nav-info">4 / 6</span>
+      <a href="05-kondisi.html" class="btn-nav primary">Modul 05 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(2,
+    "Betul! `cin >>` digunakan untuk membaca input dari keyboard.",
+    "Belum tepat. Jawaban yang benar adalah `cin`. `cout` digunakan untuk output."
+  );
+</script>
+</body>
+</html>

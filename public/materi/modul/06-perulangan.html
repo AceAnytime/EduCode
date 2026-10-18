@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 06 – Perulangan (Loop) | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html" class="current"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 06</div>
+      <h1>Perulangan (Loop)</h1>
+      <p>Pelajari cara menjalankan blok kode secara berulang dengan efisien menggunakan for dan while.</p>
+    </div>
+
+    <div class="card">
+      <h3>Kenapa Perlu Loop?</h3>
+      <p>Bayangkan kamu harus mencetak angka 1 sampai 100. Tanpa loop, kamu harus menulis 100 baris kode. Dengan loop, cukup 3 baris saja!</p>
+    </div>
+
+    <div class="card">
+      <h3>Perulangan for</h3>
+      <p>Gunakan <code>for</code> ketika kamu sudah tahu <strong>berapa kali</strong> kode harus diulang.</p>
+      <p style="margin-top:8px; font-size:13.5px; color:var(--text-secondary);">Format: <code>for (inisialisasi; kondisi; perubahan) { ... }</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i <= <span class="num">5</span>; i++) {
+        cout <span class="kw">&lt;&lt;</span> <span class="str">"Baris ke-"</span> <span class="kw">&lt;&lt;</span> i <span class="kw">&lt;&lt;</span> endl;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="cmt">/* Output:
+   Baris ke-1
+   Baris ke-2
+   Baris ke-3
+   Baris ke-4
+   Baris ke-5
+*/</span></pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Perulangan while</h3>
+      <p>Gunakan <code>while</code> ketika kamu tidak tahu pasti berapa kali loop berjalan — perulangan berhenti saat kondisi tidak lagi terpenuhi.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> x = <span class="num">0</span>;
+
+    <span class="kw">while</span> (x < <span class="num">5</span>) {
+        cout <span class="kw">&lt;&lt;</span> x <span class="kw">&lt;&lt;</span> <span class="str">" "</span>;
+        x++;
+    }
+    cout <span class="kw">&lt;&lt;</span> endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cmt">// Output: 0 1 2 3 4</span></pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Perulangan do...while</h3>
+      <p>Blok kode dijalankan <strong>minimal sekali</strong>, baru kondisi dicek setelahnya.</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">int</span> n = <span class="num">0</span>;
+<span class="kw">do</span> {
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Nilai n: "</span> <span class="kw">&lt;&lt;</span> n <span class="kw">&lt;&lt;</span> endl;
+    n++;
+} <span class="kw">while</span> (n < <span class="num">3</span>);
+<span class="cmt">// Output: Nilai n: 0 | Nilai n: 1 | Nilai n: 2</span></pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Perbandingan Jenis Loop</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Loop</th><th>Kapan digunakan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>for</code></td><td>Jumlah perulangan sudah diketahui</td></tr>
+          <tr><td><code>while</code></td><td>Perulangan bergantung pada kondisi, bisa 0 kali</td></tr>
+          <tr><td><code>do...while</code></td><td>Kode harus dijalankan minimal 1 kali</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Tips:</strong> <code>i++</code> artinya tambahkan nilai i sebesar 1, sama dengan <code>i = i + 1</code>. Pastikan nilai <code>i</code> selalu berubah agar loop tidak berjalan selamanya (infinite loop)!</p>
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">Berapa kali loop <code>for (int i = 0; i &lt; 3; i++)</code> dijalankan?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">2 kali</button>
+        <button class="quiz-opt">3 kali</button>
+        <button class="quiz-opt">4 kali</button>
+        <button class="quiz-opt">Tidak dijalankan</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- Completion message -->
+    <div style="margin-top:2rem; background:var(--purple-50); border:1px solid var(--purple-200); border-radius:var(--radius-lg); padding:1.5rem; text-align:center;">
+      <div style="font-size:28px; margin-bottom:8px;">🎉</div>
+      <div style="font-size:17px; font-weight:600; color:var(--purple-800); margin-bottom:6px;">Selamat! Kamu telah menyelesaikan semua modul.</div>
+      <div style="font-size:14px; color:var(--purple-600);">Kamu sudah mempelajari dasar-dasar C++. Terus berlatih dan eksplorasi lebih dalam!</div>
+      <a href="../index.html" style="display:inline-block;margin-top:1rem;background:var(--purple-600);color:white;padding:9px 22px;border-radius:var(--radius-md);font-size:14px;font-weight:500;">Kembali ke Beranda</a>
+    </div>
+
+    <div class="nav-btns">
+      <a href="05-kondisi.html" class="btn-nav">← Modul 05</a>
+      <span class="nav-info">6 / 6</span>
+      <a href="../index.html" class="btn-nav primary">Selesai 🎓</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(1,
+    "Benar! Loop berjalan saat i=0, i=1, i=2 — total 3 kali, lalu berhenti karena i=3 tidak lagi < 3.",
+    "Belum tepat. Loop berjalan saat i=0, 1, dan 2 — total 3 kali."
+  );
+</script>
+</body>
+</html>

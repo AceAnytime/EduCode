@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 03 – Variabel &amp; Tipe Data | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html" class="current"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 03</div>
+      <h1>Variabel &amp; Tipe Data</h1>
+      <p>Pelajari cara menyimpan dan mengelola informasi di dalam sebuah program C++.</p>
+    </div>
+
+    <div class="card">
+      <h3>Apa itu Variabel?</h3>
+      <p>Variabel adalah tempat untuk menyimpan data. Bayangkan variabel seperti <strong>kotak berlabel</strong> — kamu beri nama pada kotak itu, lalu simpan nilai di dalamnya. Kapan saja kamu bisa mengambil atau mengubah nilai tersebut.</p>
+    </div>
+
+    <div class="card">
+      <h3>Tipe Data Dasar C++</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Tipe</th><th>Kegunaan</th><th>Contoh Nilai</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>int</code></td><td>Bilangan bulat</td><td>10, -5, 0, 999</td></tr>
+          <tr><td><code>float</code></td><td>Bilangan desimal (presisi rendah)</td><td>3.14f, 1.5f</td></tr>
+          <tr><td><code>double</code></td><td>Bilangan desimal (presisi tinggi)</td><td>3.14159265</td></tr>
+          <tr><td><code>char</code></td><td>Satu karakter</td><td>'A', 'z', '9'</td></tr>
+          <tr><td><code>string</code></td><td>Kumpulan karakter / teks</td><td>"Halo", "C++"</td></tr>
+          <tr><td><code>bool</code></td><td>Nilai benar atau salah</td><td>true, false</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Cara Membuat Variabel</h3>
+      <p>Format: <code>tipe_data nama_variabel = nilai;</code></p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Salin</button>
+        <div class="code-block"><pre><span class="kw">#include</span> <span class="str">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="str">&lt;string&gt;</span>
+<span class="kw">using namespace</span> std;
+
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span>    umur       = <span class="num">17</span>;
+    <span class="kw">double</span> nilaiUjian = <span class="num">89.5</span>;
+    <span class="kw">string</span> nama       = <span class="str">"Budi"</span>;
+    <span class="kw">char</span>   grade      = <span class="str">'A'</span>;
+    <span class="kw">bool</span>   lulus      = <span class="kw">true</span>;
+
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Nama  : "</span> <span class="kw">&lt;&lt;</span> nama       <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Umur  : "</span> <span class="kw">&lt;&lt;</span> umur       <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Nilai : "</span> <span class="kw">&lt;&lt;</span> nilaiUjian <span class="kw">&lt;&lt;</span> endl;
+    cout <span class="kw">&lt;&lt;</span> <span class="str">"Grade : "</span> <span class="kw">&lt;&lt;</span> grade      <span class="kw">&lt;&lt;</span> endl;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Aturan Penamaan Variabel</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Aturan</th><th>Contoh Benar</th><th>Contoh Salah</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tidak boleh diawali angka</td><td><code>nilai1</code></td><td><code>1nilai</code></td></tr>
+          <tr><td>Tidak boleh ada spasi</td><td><code>namaLengkap</code></td><td><code>nama lengkap</code></td></tr>
+          <tr><td>Tidak boleh pakai kata kunci C++</td><td><code>nilaiInt</code></td><td><code>int</code></td></tr>
+          <tr><td>Huruf besar/kecil dibedakan</td><td><code>Nilai</code> ≠ <code>nilai</code></td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Konvensi:</strong> Gunakan gaya <em>camelCase</em> untuk nama variabel, contoh: <code>nilaiUjian</code>, <code>namaLengkap</code>, <code>jumlahSiswa</code>. Ini membuat kode lebih mudah dibaca.</p>
+    </div>
+
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">Tipe data apa yang digunakan untuk menyimpan bilangan bulat di C++?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">float</button>
+        <button class="quiz-opt">char</button>
+        <button class="quiz-opt">string</button>
+        <button class="quiz-opt">int</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="nav-btns">
+      <a href="02-struktur.html" class="btn-nav">← Modul 02</a>
+      <span class="nav-info">3 / 6</span>
+      <a href="04-input-output.html" class="btn-nav primary">Modul 04 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(3,
+    "Benar! `int` digunakan untuk bilangan bulat seperti 1, 2, 100, -50.",
+    "Belum tepat. Jawaban yang benar adalah `int` untuk bilangan bulat."
+  );
+</script>
+</body>
+</html>

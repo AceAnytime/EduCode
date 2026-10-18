@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 01 – Apa itu C++? | BelajarC++</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="logo">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span class="logo-text">BelajarC++</span>
+    </div>
+    <nav class="site-nav">
+      <a href="../index.html" class="nav-link">Beranda</a>
+      <a href="01-pengantar.html" class="nav-link active">Modul</a>
+    </nav>
+  </div>
+</header>
+
+<div class="modul-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Daftar Modul</div>
+    <ul class="sidebar-nav">
+      <li><a href="01-pengantar.html" class="current"><span class="num">01</span> Apa itu C++?</a></li>
+      <li><a href="02-struktur.html"><span class="num">02</span> Struktur Program</a></li>
+      <li><a href="03-variabel.html"><span class="num">03</span> Variabel &amp; Tipe Data</a></li>
+      <li><a href="04-input-output.html"><span class="num">04</span> Input &amp; Output</a></li>
+      <li><a href="05-kondisi.html"><span class="num">05</span> Kondisi (if/else)</a></li>
+      <li><a href="06-perulangan.html"><span class="num">06</span> Perulangan (Loop)</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content -->
+  <main class="modul-content">
+    <div class="modul-header">
+      <div class="modul-badge">MODUL 01</div>
+      <h1>Apa itu C++?</h1>
+      <p>Kenalan dengan bahasa pemrograman C++ sebelum mulai menulis kode pertamamu.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sejarah Singkat C++</h3>
+      <p>C++ adalah bahasa pemrograman yang diciptakan oleh <strong>Bjarne Stroustrup</strong> pada tahun 1983 di Bell Labs. C++ dikembangkan sebagai perluasan dari bahasa C dengan menambahkan fitur pemrograman berorientasi objek (OOP).</p>
+    </div>
+
+    <div class="card">
+      <h3>Kenapa Belajar C++?</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Keunggulan</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>⚡ Performa tinggi</td><td>Sangat cepat dibanding banyak bahasa lain</td></tr>
+          <tr><td>🎮 Game development</td><td>Unreal Engine, banyak game AAA dibuat dengan C++</td></tr>
+          <tr><td>🖥️ Sistem operasi</td><td>Bagian dari Windows, Linux, macOS ditulis dalam C/C++</td></tr>
+          <tr><td>💼 Banyak dicari</td><td>Skill C++ sangat dihargai di industri teknologi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Di mana C++ digunakan?</h3>
+      <table class="konsep-table">
+        <thead>
+          <tr><th>Bidang</th><th>Contoh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Game</td><td>Unreal Engine, GTA V, Call of Duty</td></tr>
+          <tr><td>Sistem operasi</td><td>Kernel Windows, bagian macOS</td></tr>
+          <tr><td>Keuangan</td><td>Software trading bank dan bursa saham</td></tr>
+          <tr><td>AI & Robotik</td><td>TensorFlow (backend), ROS untuk robot</td></tr>
+          <tr><td>Browser</td><td>Google Chrome, Mozilla Firefox</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tip-box">
+      <p>💡 <strong>Tips:</strong> C++ memang terkenal "lebih susah" dari Python atau JavaScript, tapi memahami C++ akan membuat kamu jauh lebih paham cara kerja komputer dari dalam.</p>
+    </div>
+
+    <!-- Quiz -->
+    <div class="quiz-section">
+      <div class="quiz-label">🧠 Uji Pemahaman</div>
+      <div class="quiz-q">C++ pertama kali dibuat oleh siapa?</div>
+      <div class="quiz-opts">
+        <button class="quiz-opt">Linus Torvalds</button>
+        <button class="quiz-opt">Bjarne Stroustrup</button>
+        <button class="quiz-opt">Dennis Ritchie</button>
+        <button class="quiz-opt">James Gosling</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- Nav buttons -->
+    <div class="nav-btns">
+      <a href="../index.html" class="btn-nav">← Beranda</a>
+      <span class="nav-info">1 / 6</span>
+      <a href="02-struktur.html" class="btn-nav primary">Modul 02 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../js/modul.js"></script>
+<script>
+  initQuiz(1,
+    "Benar! Bjarne Stroustrup menciptakan C++ pada tahun 1983 di Bell Labs.",
+    "Belum tepat. Jawabannya adalah Bjarne Stroustrup."
+  );
+</script>
+</body>
+</html>
